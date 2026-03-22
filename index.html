@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arjun Raj — WIN Presentation · Myntra PM2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --myntra-pink:   #FF3E6C;
+    --myntra-dark:   #0F0F0F;
+    --myntra-off:    #1A1A1A;
+    --myntra-card:   #1E1E1E;
+    --myntra-mid:    #2A2A2A;
+    --myntra-border: rgba(255,62,108,.18);
+    --myntra-muted:  rgba(255,255,255,.45);
+    --myntra-subtle: rgba(255,255,255,.08);
+    --accent2:       #FF8FAB;
+    --gold:          #F5C842;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--myntra-dark);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--myntra-pink);
+    width: 0%; z-index: 9999;
+    transition: width .3s ease;
+    box-shadow: 0 0 12px var(--myntra-pink);
+  }
+
+  /* ── NAV DOTS ── */
+  #nav-dots {
+    position: fixed; right: 28px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 999;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,.25); cursor: pointer;
+    transition: all .3s;
+    border: 1.5px solid transparent;
+  }
+  .dot.active { background: var(--myntra-pink); border-color: var(--myntra-pink); transform: scale(1.35); box-shadow: 0 0 8px var(--myntra-pink); }
+
+  /* ── SLIDE ── */
+  .slide {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 80px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+
+  @media (max-width: 768px) { .slide { padding: 48px 28px; } }
+
+  /* ── SLIDE NUMBERS ── */
+  .slide-num {
+    position: absolute; top: 36px; right: 80px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--myntra-muted); font-weight: 400;
+  }
+
+  /* ── SECTION TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 2px;
+    background: rgba(255,62,108,.12); color: var(--myntra-pink);
+    border: 1px solid rgba(255,62,108,.3);
+    margin-bottom: 22px; font-weight: 600;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; line-height: 1.05;
+  }
+  .display.xl { font-size: clamp(3.2rem, 7vw, 6.5rem); }
+  .display.lg { font-size: clamp(2.2rem, 4.5vw, 3.8rem); }
+  .display.md { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+
+  .pink { color: var(--myntra-pink); }
+  .gold { color: var(--gold); }
+  .muted { color: var(--myntra-muted); }
+  .small { font-size: 13px; color: var(--myntra-muted); letter-spacing: .5px; }
+
+  p.body-text {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(255,255,255,.78); max-width: 680px;
+    font-weight: 300;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--myntra-pink);
+    margin: 20px 0; border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--myntra-card);
+    border: 1px solid var(--myntra-border);
+    border-radius: 10px; padding: 28px 28px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,62,108,.4);
+    box-shadow: 0 12px 40px rgba(255,62,108,.08);
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--myntra-pink);
+    border-radius: 10px 0 0 10px;
+  }
+
+  .card-num {
+    font-size: 38px; font-family: 'Playfair Display', serif;
+    font-weight: 900; color: rgba(255,62,108,.15);
+    line-height: 1; margin-bottom: 10px;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 13.5px; color: rgba(255,255,255,.65); line-height: 1.65; font-weight: 300; }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── SLIDE 1: TITLE ── */
+  #slide-1 {
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(255,62,108,.12) 0%, transparent 70%), var(--myntra-dark);
+  }
+  #slide-1 .bg-m {
+    position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif; font-size: 38vw; font-weight: 900;
+    color: rgba(255,62,108,.04); line-height: 1; pointer-events: none; user-select: none;
+    letter-spacing: -10px;
+  }
+  .positioning {
+    display: inline-block;
+    font-size: 15px; font-weight: 400; letter-spacing: .5px;
+    color: rgba(255,255,255,.7);
+    border-left: 3px solid var(--myntra-pink);
+    padding-left: 16px; margin-top: 22px;
+    max-width: 560px; line-height: 1.6;
+  }
+  .meta-row {
+    display: flex; align-items: center; gap: 28px;
+    margin-top: 40px; flex-wrap: wrap;
+  }
+  .meta-item { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--myntra-muted); }
+  .meta-item span { display: block; color: #fff; font-weight: 600; font-size: 13px; letter-spacing: 0; text-transform: none; margin-top: 3px; }
+  .meta-sep { width: 1px; height: 36px; background: rgba(255,255,255,.1); }
+
+  /* ── WIN BIG SECTION ── */
+  .win-block {
+    background: var(--myntra-card);
+    border: 1px solid var(--myntra-border);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .win-block-header {
+    background: rgba(255,62,108,.08);
+    padding: 16px 24px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid var(--myntra-border);
+  }
+  .win-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 900; color: var(--myntra-pink);
+    line-height: 1;
+  }
+  .win-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--myntra-muted); }
+  .win-title { font-size: 16px; font-weight: 600; }
+  .win-body { padding: 20px 24px; }
+  .win-body p { font-size: 14px; color: rgba(255,255,255,.72); line-height: 1.7; font-weight: 300; }
+  .win-body ul { list-style: none; margin-top: 10px; }
+  .win-body ul li {
+    font-size: 13.5px; color: rgba(255,255,255,.7); line-height: 1.6; font-weight: 300;
+    padding: 5px 0; padding-left: 18px; position: relative;
+  }
+  .win-body ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--myntra-pink); font-size: 11px; top: 6px;
+  }
+
+  /* ── PHASE CARDS ── */
+  .phase-card {
+    background: var(--myntra-card);
+    border: 1px solid var(--myntra-border);
+    border-radius: 10px; padding: 26px;
+    position: relative;
+  }
+  .phase-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--myntra-pink); font-weight: 600; margin-bottom: 6px;
+  }
+  .phase-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .phase-row { margin-bottom: 12px; }
+  .phase-row-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--myntra-muted); margin-bottom: 4px; }
+  .phase-row-val { font-size: 13.5px; color: rgba(255,255,255,.75); font-weight: 300; line-height: 1.55; }
+  .metric-pill {
+    display: inline-block; margin: 3px 4px 3px 0;
+    padding: 3px 10px; border-radius: 20px; font-size: 11.5px;
+    background: rgba(255,62,108,.1); color: var(--myntra-pink);
+    border: 1px solid rgba(255,62,108,.25); font-weight: 500;
+  }
+
+  /* ── OUTCOME ── */
+  .outcome-big {
+    background: linear-gradient(135deg, rgba(255,62,108,.1), rgba(255,62,108,.03));
+    border: 1px solid rgba(255,62,108,.25);
+    border-radius: 12px; padding: 30px;
+    text-align: center;
+  }
+  .outcome-big .num {
+    font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 900;
+    color: var(--myntra-pink); line-height: 1;
+  }
+  .outcome-big .num-label { font-size: 13px; color: var(--myntra-muted); margin-top: 6px; letter-spacing: 1px; }
+
+  .guardrail-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .guardrail-item:last-child { border-bottom: none; }
+  .guardrail-icon { color: var(--gold); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+  .guardrail-text { font-size: 13.5px; color: rgba(255,255,255,.72); font-weight: 300; line-height: 1.55; }
+  .guardrail-text strong { color: #fff; font-weight: 600; }
+
+  /* ── CLOSING ── */
+  #slide-7 {
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(255,62,108,.13) 0%, transparent 65%), var(--myntra-dark);
+    text-align: center; align-items: center;
+  }
+
+  /* ── SECTION SUBTITLE ── */
+  .section-intro {
+    font-size: 14px; color: var(--myntra-muted); font-weight: 300;
+    max-width: 580px; margin-bottom: 36px; line-height: 1.7;
+  }
+
+  /* ── PROBLEM BADGE ── */
+  .problem-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    background: rgba(255,62,108,.08); color: var(--myntra-pink);
+    border: 1px solid rgba(255,62,108,.2);
+  }
+
+  /* ── FIT CARD ── */
+  .fit-card {
+    background: var(--myntra-card);
+    border: 1px solid var(--myntra-border);
+    border-radius: 10px; padding: 24px;
+    display: grid; grid-template-columns: auto 1fr; gap: 18px;
+    align-items: start;
+    transition: border-color .2s;
+  }
+  .fit-card:hover { border-color: rgba(255,62,108,.4); }
+  .fit-icon {
+    width: 42px; height: 42px; border-radius: 8px;
+    background: rgba(255,62,108,.12); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .fit-card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+  .fit-card .source { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--myntra-pink); margin-bottom: 8px; font-weight: 600; }
+  .fit-card p { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.65; font-weight: 300; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: .08s; }
+  .fade-up:nth-child(3) { transition-delay: .16s; }
+  .fade-up:nth-child(4) { transition-delay: .24s; }
+  .fade-up:nth-child(5) { transition-delay: .32s; }
+
+  /* ── SCROLL CUE ── */
+  .scroll-cue {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--myntra-muted); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .scroll-cue .arrow {
+    width: 20px; height: 20px; border-right: 2px solid var(--myntra-muted);
+    border-bottom: 2px solid var(--myntra-muted);
+    transform: rotate(45deg);
+    animation: bobArrow 1.4s ease-in-out infinite;
+  }
+  @keyframes bobArrow { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(5px); } }
+
+  .highlight { color: #fff; font-weight: 600; }
+
+  /* page number right-top */
+  .pn {
+    position: absolute; top: 36px; right: 80px;
+    font-size: 11px; letter-spacing: 2px; color: var(--myntra-muted);
+  }
+  @media(max-width:768px){ .pn { right: 28px; } }
+
+  /* logo bar */
+  .logo-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 80px; background: rgba(15,15,15,.85); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif; font-weight: 900; font-size: 17px;
+    letter-spacing: -.5px;
+  }
+  .logo-text .m { color: var(--myntra-pink); }
+  .logo-sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--myntra-muted); }
+  @media(max-width:768px){ .logo-bar { padding: 16px 28px; } }
+
+  body { padding-top: 62px; }
+
+  /* thin pink glow line bottom of logo bar */
+  .logo-bar::after {
+    content: ''; position: absolute; bottom: 0; left: 80px; right: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--myntra-pink), transparent);
+    opacity: .3;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Logo bar -->
+<div class="logo-bar">
+  <div>
+    <div class="logo-text"><span class="m">M</span>yntra × Arjun Raj</div>
+    <div class="logo-sub">PM2 · WIN Presentation</div>
+  </div>
+  <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--myntra-muted);">Mar 2026</div>
+</div>
+
+<!-- Nav Dots -->
+<div id="nav-dots">
+  <div class="dot active" onclick="scrollToSlide(0)" title="Title"></div>
+  <div class="dot" onclick="scrollToSlide(1)" title="Company"></div>
+  <div class="dot" onclick="scrollToSlide(2)" title="My Fit"></div>
+  <div class="dot" onclick="scrollToSlide(3)" title="WIN"></div>
+  <div class="dot" onclick="scrollToSlide(4)" title="Execution"></div>
+  <div class="dot" onclick="scrollToSlide(5)" title="Outcomes"></div>
+  <div class="dot" onclick="scrollToSlide(6)" title="Close"></div>
+</div>
+
+<!-- ══════════════════════════════
+     SLIDE 1 — TITLE
+══════════════════════════════ -->
+<section class="slide" id="slide-1">
+  <div class="bg-m" aria-hidden="true">M</div>
+
+  <div class="fade-up">
+    <div class="tag">Product Manager 2 · Myntra</div>
+  </div>
+
+  <h1 class="display xl fade-up">
+    Arjun<br><span class="pink">Raj</span>
+  </h1>
+
+  <div class="fade-up positioning">
+    A PM who has shipped real platforms — not just decks — for 20M+ devices, 30K daily users, and India's most complex IoT ecosystems. Ready to bring that same instinct to Myntra's next growth chapter.
+  </div>
+
+  <div class="meta-row fade-up">
+    <div class="meta-item">Applying for<span>Product Manager 2</span></div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">Current role<span>PM – AI, IoT & Cloud · Jio Platforms</span></div>
+    <div class="meta-sep"></div>
+    <div class="meta-item">Experience<span>2+ Years, End-to-End 0→1 Products</span></div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span><div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 2 — COMPANY UNDERSTANDING
+══════════════════════════════ -->
+<section class="slide" id="slide-2">
+  <div class="pn">02 / 07</div>
+
+  <div class="tag fade-up">W — What I Understand</div>
+  <h2 class="display lg fade-up">Where Myntra is<br>feeling the <span class="pink">friction</span></h2>
+  <p class="section-intro fade-up">Myntra is profitable, growing, and ambitious. But five structural tensions are quietly limiting how fast it can scale. These aren't guesses — they're grounded in public signals.</p>
+
+  <div class="grid-auto fade-up">
+
+    <div class="card">
+      <div class="card-num">01</div>
+      <div class="problem-badge">Returns & Fit</div>
+      <h3>~45% of orders return — mostly sizing</h3>
+      <p>Fashion's oldest problem. Returns inflate logistics cost and erode margin. As M-Now scales into quick commerce, RTO (Return To Origin) on 2-hour deliveries becomes exponentially more painful than standard e-comm returns.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="problem-badge">M-Now Scaling</div>
+      <h3>Quick commerce for fashion is unproven at scale</h3>
+      <p>Food q-comm works because SKUs are predictable. Fashion has 1000s of size-color-style combos. Myntra has 40+ dark stores and is collecting data — but the operational backend, inventory logic, and RTO playbook for fashion q-comm are still being figured out.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="problem-badge">Discount vs. Premium</div>
+      <h3>Brand wants to go premium; sales events push the other way</h3>
+      <p>EORS (End of Reason Sale) drives traffic but trains customers to wait for discounts. Myntra's profitability came from reducing this. The tension between short-term GMV spikes and long-term brand equity is still unresolved.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-num">04</div>
+      <div class="problem-badge">D2C Seller Platform</div>
+      <h3>Zero-commission Rising Stars needs a real product, not just a policy</h3>
+      <p>Myntra launched zero-commission for D2C brands in Jan 2026. The programme is live, but brand onboarding, analytics dashboards, catalogue tooling, and seller success infrastructure at scale are early-stage challenges that need a dedicated PM mindset.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-num">05</div>
+      <div class="problem-badge">Tier 2/3 & Gen Z</div>
+      <h3>Non-metros drive 45% of demand but the product isn't built for them</h3>
+      <p>Rising demand from Tier 2/3 cities, but the discovery experience, regional language support, and trust signals are still metro-first. Gen Z makes up 50% of active users — but they want content-led discovery, not catalogue-first browsing.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 3 — MY FIT
+══════════════════════════════ -->
+<section class="slide" id="slide-3">
+  <div class="pn">03 / 07</div>
+
+  <div class="tag fade-up">I — Impact I Can Create</div>
+  <h2 class="display lg fade-up">Why my work<br>maps to <span class="pink">Myntra's problems</span></h2>
+  <p class="section-intro fade-up">I'm not connecting dots by analogy. Each of Myntra's pain points has a direct parallel in something I've already shipped and measured.</p>
+
+  <div class="grid-2 fade-up">
+
+    <div class="fit-card">
+      <div class="fit-icon">🚀</div>
+      <div>
+        <div class="source">JioHome Cloud → M-Now Ops</div>
+        <h3>I've managed real-time platform ops at 20M+ device scale</h3>
+        <p>Ran product for a cloud platform with 15K+ daily device onboardings and AI-driven telemetry. That's operationally closer to M-Now's dark-store coordination and real-time inventory tracking than any e-comm case study.</p>
+      </div>
+    </div>
+
+    <div class="fit-card">
+      <div class="fit-icon">📡</div>
+      <div>
+        <div class="source">JioHealth IoMT → Return Reduction AI</div>
+        <h3>I've shipped AI monitoring systems for 30,000+ daily users</h3>
+        <p>Built a backend that ingested BLE device data and surfaced AI-driven health alerts in real time. The same model — telemetry in, intelligent signal out — applies to building a smarter size/fit engine that cuts Myntra's return rate.</p>
+      </div>
+    </div>
+
+    <div class="fit-card">
+      <div class="fit-icon">🏗️</div>
+      <div>
+        <div class="source">JioHealth Service Portal → D2C Seller Platform</div>
+        <h3>I've built B2B onboarding platforms that actually reduce friction</h3>
+        <p>Built a centralized B2B portal integrating billing, ticketing, and activation — cutting issue resolution by 50% and improving management efficiency by 80%. Myntra's Rising Stars D2C programme needs exactly this kind of onboarding-first thinking.</p>
+      </div>
+    </div>
+
+    <div class="fit-card">
+      <div class="fit-icon">🤖</div>
+      <div>
+        <div class="source">LexiBot RAG + JioHome Chatbot → AI Stylist</div>
+        <h3>I've built RAG-based AI systems for complex knowledge retrieval</h3>
+        <p>Personally built a FAISS-powered RAG chatbot for legal Q&A (LexiBot) and launched a RAG-based support chatbot for JioHome Cloud that reduced support load by 60%. Myntra's MyFashionGPT / AI stylist is a similar problem — just more fun.</p>
+      </div>
+    </div>
+
+    <div class="fit-card">
+      <div class="fit-icon">📦</div>
+      <div>
+        <div class="source">JioThings Ace → Unified Platform Thinking</div>
+        <h3>I've driven 165% revenue growth by unifying fragmented IoT verticals</h3>
+        <p>Took a scattered set of IoT products and defined a unified platform with shared monitoring and AI analytics. Myntra's challenge of connecting M-Now, M-Express, seller tools, and AI discovery into one coherent experience requires the same instinct.</p>
+      </div>
+    </div>
+
+    <div class="fit-card">
+      <div class="fit-icon">🗺️</div>
+      <div>
+        <div class="source">Jio Boond → Multi-city Rollout</div>
+        <h3>I've taken regulated platforms from pilot to 6+ real-world deployments</h3>
+        <p>Owned delivery of Jio's blood bank platform from 0 to 6+ Maharashtra deployments with state approval. Multi-city, multi-stakeholder, strict SLAs. M-Now's city-by-city rollout demands the same discipline.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 4 — WIN
+══════════════════════════════ -->
+<section class="slide" id="slide-4">
+  <div class="pn">04 / 07</div>
+
+  <div class="tag fade-up">WIN — Full Picture</div>
+  <h2 class="display lg fade-up">What I understand.<br>What I'd do.<br><span class="pink">What changes.</span></h2>
+
+  <div style="margin-top:32px;" class="fade-up">
+
+    <!-- W -->
+    <div class="win-block">
+      <div class="win-block-header">
+        <div class="win-letter">W</div>
+        <div>
+          <div class="win-label">What I understand</div>
+          <div class="win-title">The real constraint isn't growth — it's operational depth</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <p>Myntra's top-line numbers are strong. 200M annual active users. 18X profit growth in FY25. 80M MAU at festive peak. But three problems are compounding under the surface:</p>
+        <ul>
+          <li>High return rates (~45%) driven by size/fit uncertainty eat into margin on every order — and will hurt M-Now unit economics severely as q-comm scales.</li>
+          <li>M-Now is live in 4 cities but the product infrastructure — inventory allocation per dark store, real-time SKU availability, RTO workflows — is still early. Fashion q-comm needs different logic than grocery q-comm.</li>
+          <li>The new D2C zero-commission programme (Jan 2026) needs a real product team behind it — dashboards, analytics, onboarding flows — to convert early intent into lasting brand relationships.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- I -->
+    <div class="win-block">
+      <div class="win-block-header">
+        <div class="win-letter">I</div>
+        <div>
+          <div class="win-label">Impact I can create</div>
+          <div class="win-title">Connecting platform thinking to Myntra's next inflection</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <p>My experience at Jio isn't fashion — but the underlying product problems are the same: real-time data infrastructure, AI-driven monitoring, multi-city rollout, and B2B onboarding at scale. I bring:</p>
+        <ul>
+          <li><span class="highlight">AI + data systems thinking</span> — I've shipped telemetry pipelines and RAG-based products. I can help Myntra build a fit-recommendation engine that actually reduces returns, not just surfaces a size chart.</li>
+          <li><span class="highlight">Operational platform PM instincts</span> — Managing 15K+ daily device onboardings is close kin to managing dark store inventory ops for M-Now. I think in SLAs, failure modes, and real-time dashboards.</li>
+          <li><span class="highlight">B2B product experience</span> — I've built seller/partner portals that reduced friction by 50–80%. The Rising Stars D2C programme needs the same structured onboarding playbook.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- N -->
+    <div class="win-block">
+      <div class="win-block-header">
+        <div class="win-letter">N</div>
+        <div>
+          <div class="win-label">Next steps</div>
+          <div class="win-title">Three bets I'd place in the first 3–6 months</div>
+        </div>
+      </div>
+      <div class="win-body">
+        <ul>
+          <li><span class="highlight">Return Rate Reduction Product</span> — Map the return journey data, identify top size/fit failure patterns by brand and category, and ship a smarter dynamic size recommendation feature using AI — targeting a 10–15% drop in return rate.</li>
+          <li><span class="highlight">M-Now Ops Intelligence</span> — Build the internal product layer: a dark store inventory health dashboard, real-time SKU allocation logic per pincode, and an RTO prediction model to flag high-risk orders before they ship.</li>
+          <li><span class="highlight">D2C Seller Onboarding Portal</span> — Define and ship the MVP product experience for Rising Stars brands: self-serve onboarding, catalogue health scores, performance dashboards, and a support flow that doesn't require a key account manager for every query.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 5 — EXECUTION PLAN
+══════════════════════════════ -->
+<section class="slide" id="slide-5">
+  <div class="pn">05 / 07</div>
+
+  <div class="tag fade-up">N — Execution Plan</div>
+  <h2 class="display lg fade-up">The next <span class="pink">3–6 months</span>,<br>broken down</h2>
+  <p class="section-intro fade-up">Three phases. Each one builds on the last. Metrics-driven from week one.</p>
+
+  <div class="grid-3 fade-up">
+
+    <!-- PHASE 1 -->
+    <div class="phase-card">
+      <div class="phase-label">Phase 1 · Days 1–30</div>
+      <div class="phase-title">Listen, Map, Align</div>
+
+      <div class="phase-row">
+        <div class="phase-row-label">Goal</div>
+        <div class="phase-row-val">Understand Myntra's internal data, team priorities, and the real shape of each problem before writing a single spec.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Key Actions</div>
+        <div class="phase-row-val">
+          Shadow customer service for 1 week to hear why people return products in their own words.<br><br>
+          Pull and analyse return data by category, brand, and size to find the 20% of SKUs causing 60% of returns.<br><br>
+          Sit with M-Now ops team and map their current dark store inventory workflow end-to-end.<br><br>
+          Talk to 5–10 Rising Stars D2C brands about their onboarding experience so far.
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Expected Output</div>
+        <div class="phase-row-val">A prioritised problem brief: one clear problem to solve per initiative, with data backing.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Success Metrics</div>
+        <div>
+          <span class="metric-pill">Top 3 return failure patterns mapped</span>
+          <span class="metric-pill">M-Now ops gaps documented</span>
+          <span class="metric-pill">D2C pain points ranked</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-card">
+      <div class="phase-label">Phase 2 · Days 31–90</div>
+      <div class="phase-title">Ship the MVPs</div>
+
+      <div class="phase-row">
+        <div class="phase-row-label">Goal</div>
+        <div class="phase-row-val">Get the first version of each initiative into users' hands — no perfect launches, just fast learning cycles.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Key Actions</div>
+        <div class="phase-row-val">
+          <strong style="color:#fff;font-weight:600;">Returns:</strong> Launch a dynamic size assistant on the top 50 highest-return SKUs. A/B test against the current static size chart. Measure return rate delta.<br><br>
+          <strong style="color:#fff;font-weight:600;">M-Now:</strong> Build and ship a dark store inventory health dashboard for the ops team — real-time stock levels, order fill rates, near-OOS alerts per store.<br><br>
+          <strong style="color:#fff;font-weight:600;">D2C Portal:</strong> Ship MVP seller dashboard: catalogue upload status, sales performance, return rate, and a support ticket flow.
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Expected Output</div>
+        <div class="phase-row-val">Three live MVPs with baseline metrics established for iteration.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Success Metrics</div>
+        <div>
+          <span class="metric-pill">Returns down 5–8% on test SKUs</span>
+          <span class="metric-pill">M-Now stock-out rate visible</span>
+          <span class="metric-pill">D2C portal DAU baseline set</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-card">
+      <div class="phase-label">Phase 3 · Months 3–6</div>
+      <div class="phase-title">Scale What Works</div>
+
+      <div class="phase-row">
+        <div class="phase-row-label">Goal</div>
+        <div class="phase-row-val">Take the MVPs that showed signal, harden the product, and push for platform-level adoption.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Key Actions</div>
+        <div class="phase-row-val">
+          <strong style="color:#fff;font-weight:600;">Returns:</strong> Expand size assistant to top 500 SKUs. Integrate with MyFashionGPT for conversational fit advice. Target 12–15% return rate reduction.<br><br>
+          <strong style="color:#fff;font-weight:600;">M-Now:</strong> Build RTO prediction model — flag size/colour combos that are historically high-return before they enter M-Now inventory. Inform dark store replenishment logic.<br><br>
+          <strong style="color:#fff;font-weight:600;">D2C Portal:</strong> Add AI-powered catalogue health scoring, keyword gap insights, and pricing benchmarks. Reduce onboarding time from 15–45 days to under 10.
+        </div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Expected Output</div>
+        <div class="phase-row-val">Measurable business impact across all three initiatives with clear cases for continued investment.</div>
+      </div>
+      <div class="phase-row">
+        <div class="phase-row-label">Success Metrics</div>
+        <div>
+          <span class="metric-pill">Returns ↓ 12–15%</span>
+          <span class="metric-pill">M-Now RTO rate tracked & falling</span>
+          <span class="metric-pill">Seller onboarding time ↓ 60%</span>
+          <span class="metric-pill">D2C brands on platform ↑ 30%</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 6 — OUTCOMES
+══════════════════════════════ -->
+<section class="slide" id="slide-6">
+  <div class="pn">06 / 07</div>
+
+  <div class="tag fade-up">Outcomes & Guardrails</div>
+  <h2 class="display lg fade-up">What <span class="pink">success</span> looks like<br>and what I'd watch</h2>
+
+  <div class="grid-2 fade-up" style="margin-top:32px; align-items:start;">
+
+    <div>
+      <p class="small" style="margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;">Target Business Outcomes</p>
+      <div class="grid-2" style="gap:14px;">
+        <div class="outcome-big">
+          <div class="num">15%</div>
+          <div class="num-label">Return rate reduction on AI-assisted SKUs</div>
+        </div>
+        <div class="outcome-big">
+          <div class="num">60%</div>
+          <div class="num-label">Faster D2C brand onboarding time</div>
+        </div>
+        <div class="outcome-big">
+          <div class="num">30%</div>
+          <div class="num-label">More D2C brands actively using the seller portal</div>
+        </div>
+        <div class="outcome-big">
+          <div class="num">↓RTO</div>
+          <div class="num-label">M-Now RTO rate below category benchmark</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="small" style="margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;">Guardrails I'd Watch</p>
+      <div>
+        <div class="guardrail-item">
+          <div class="guardrail-icon">⚠</div>
+          <div class="guardrail-text"><strong>Don't reduce returns by reducing selection.</strong> The size assistant must improve confidence, not funnel users to fewer products — that kills discovery value.</div>
+        </div>
+        <div class="guardrail-item">
+          <div class="guardrail-icon">⚠</div>
+          <div class="guardrail-text"><strong>M-Now unit economics first.</strong> Every dark store expansion must clear a margin threshold — not just a GMV one. Speed without profitability is a trap.</div>
+        </div>
+        <div class="guardrail-item">
+          <div class="guardrail-icon">⚠</div>
+          <div class="guardrail-text"><strong>D2C quality control.</strong> Adding more brands via zero-commission is only good if catalogue quality holds. A bad brand experience hurts Myntra's premium positioning.</div>
+        </div>
+        <div class="guardrail-item">
+          <div class="guardrail-icon">⚠</div>
+          <div class="guardrail-text"><strong>AI recommendation bias.</strong> Size and fit AI trained on historical data may underserve Tier 2/3 body types or brand-agnostic shoppers. Fairness audits from day one.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 7 — CLOSING
+══════════════════════════════ -->
+<section class="slide" id="slide-7">
+  <div class="pn">07 / 07</div>
+
+  <div class="fade-up" style="max-width:760px;text-align:center;">
+    <div class="tag" style="margin-bottom:32px;">One Line to Leave With</div>
+
+    <h2 class="display xl" style="line-height:1.08;">
+      Myntra's next chapter<br>isn't about acquiring more users —<br>it's about <span class="pink">earning their trust</span><br>on every single order.
+    </h2>
+
+    <div class="divider" style="margin:36px auto;"></div>
+
+    <p class="body-text" style="margin:0 auto;text-align:center;">
+      I've spent two years shipping AI and platform products that work under real operational pressure — not prototype conditions. I'd love to bring that rigour to Myntra.
+    </p>
+
+    <div class="meta-row" style="justify-content:center;margin-top:40px;">
+      <div class="meta-item" style="text-align:center;">Contact<span>arjun19152@iiitd.ac.in</span></div>
+      <div class="meta-sep"></div>
+      <div class="meta-item" style="text-align:center;">LinkedIn<span>arjunraj18</span></div>
+      <div class="meta-sep"></div>
+      <div class="meta-item" style="text-align:center;">Phone<span>+91 63615 07927</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // --- PROGRESS BAR ---
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // --- FADE-UP OBSERVER ---
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // --- NAV DOTS ---
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function scrollToSlide(i) {
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const dotObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.4) {
+        dots.forEach(d => d.classList.remove('active'));
+        const idx = Array.from(slides).indexOf(e.target);
+        if (dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  slides.forEach(s => dotObserver.observe(s));
+</script>
+</body>
+</html>
